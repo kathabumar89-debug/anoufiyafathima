@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anoufiya Fathima | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;600;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg1:#020617;
+  --bg2:#020617;
+  --accent:#38bdf8;
+  --accent2:#22d3ee;
+  --accent3:#60a5fa;
+  --text:#e5e7eb;
+  --muted:#94a3b8;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'Crimson Pro',serif;
+  background:linear-gradient(120deg,var(--bg1),var(--bg2));
+  background-size:300% 300%;
+  animation:bgMove 30s linear infinite;
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+/* ================= HEADER ================= */
+header{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:1rem 2.5rem;
+  background:rgba(2,6,23,.85);
+  backdrop-filter:blur(12px);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:999;
+}
+
+header h3{
+  font-weight:900;
+  letter-spacing:1px;
+  color: #fff;
+}
+
+nav a{
+  margin-left:1rem;
+  text-decoration:none;
+  color:var(--text);
+  padding:.45rem 1.2rem;
+  border-radius:30px;
+  transition:.3s;
+}
+
+nav a:hover{
+  background:linear-gradient(135deg,var(--accent),var(--accent3));
+  color:#000;
+}
+
+/* ================= HERO ================= */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  align-items:center;
+  padding:8rem 3rem;
+  gap:3rem;
+}
+
+.hero h1{
+  background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));
+  background-size:200% 200%;
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+#highlight{
+  animation:gradientMove 5s ease-in-out infinite, heroFade .9s ease forwards;
+}
+
+@keyframes heroFade{
+  from{opacity:0; transform:translateY(16px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes gradientMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.hero p{
+  margin:2rem 0;
+  font-size:1.4rem;
+  color:var(--muted);
+}
+
+.hero-buttons{
+  display:flex;
+  gap:1.5rem;
+}
+
+.btn{
+  padding:1rem 2.6rem;
+  border-radius:40px;
+  border:2px solid var(--accent);
+  text-decoration:none;
+  color:var(--text);
+  transition:.3s;
+}
+
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent3));
+  color:#000;
+  border:none;
+}
+
+/* ================= HERO IMAGE ================= */
+.hero-image{
+  display:flex;
+  justify-content:center;
+}
+
+.hero-image img{
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid var(--accent3);
+  box-shadow:0 0 50px rgba(56,189,248,.35);
+  animation:float 7s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+/* ================= SECTIONS ================= */
+section{
+  padding:6rem 3rem;
+  max-width:1300px;
+  margin:auto;
+}
+
+.section-title{
+  font-size:3rem;
+  margin-bottom:3rem;
+  position:relative;
+}
+
+.section-title::after{
+  content:'';
+  width:80px;
+  height:4px;
+  background:linear-gradient(90deg,var(--accent),var(--accent3));
+  position:absolute;
+  bottom:-12px;
+  left:0;
+}
+
+/* ================= PROJECTS ================= */
+.work-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:2.5rem;
+}
+
+.work-item{
+  background:rgba(255,255,255,.05);
+  padding:2rem;
+  border-radius:22px;
+  backdrop-filter:blur(6px);
+  transform:translateY(32px);
+  opacity:0;
+  transition:all .6s ease;
+}
+
+.work-item.show{
+  transform:translateY(0);
+  opacity:1;
+}
+
+.work-item:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 30px rgba(56,189,248,.25);
+}
+
+.tags span{
+  font-family:'JetBrains Mono',monospace;
+  font-size:.75rem;
+  border:1px solid var(--accent);
+  padding:.3rem .8rem;
+  border-radius:20px;
+  margin-right:.4rem;
+}
+
+/* ================= SKILLS ================= */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:2rem;
+}
+
+.skill-card{
+  background:rgba(255,255,255,.05);
+  padding:2rem;
+  border-radius:22px;
+  backdrop-filter:blur(6px);
+  transition:.3s;
+}
+
+.skill-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 25px rgba(56,189,248,.3);
+}
+
+.skill-name{
+  font-family:'JetBrains Mono',monospace;
+  margin-bottom:.8rem;
+}
+
+.progress{
+  height:8px;
+  background:#1e293b;
+  border-radius:10px;
+  overflow:hidden;
+}
+
+.progress span{
+  display:block;
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--accent),var(--accent3));
+  animation:loadSkill 2s forwards;
+}
+
+.skill-card:nth-child(1) .progress span{animation-delay:.2s}
+.skill-card:nth-child(2) .progress span{animation-delay:.4s}
+.skill-card:nth-child(3) .progress span{animation-delay:.6s}
+.skill-card:nth-child(4) .progress span{animation-delay:.8s}
+.skill-card:nth-child(5) .progress span{animation-delay:1s}
+
+@keyframes loadSkill{to{width:100%}}
+
+/* ================= CERTIFICATES ================= */
+.certificate-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:2rem;
+}
+
+.certificate-card{
+  background:rgba(255,255,255,.05);
+  padding:1.6rem;
+  border-radius:22px;
+  text-align:center;
+  backdrop-filter:blur(6px);
+  transition:.4s;
+}
+
+.certificate-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 28px rgba(56,189,248,.3);
+}
+
+.certificate-card img{
+  width:25%;
+  max-height:170px;
+  object-fit:contain;
+  border-radius:14px;
+  background:#fff;
+  padding:.7rem;
+}
+
+.certificate-card p{
+  font-size:.95rem;
+  color:var(--muted);
+}
+
+.certificate-card a{
+  display:inline-block;
+  margin-top:1rem;
+  padding:.55rem 1.5rem;
+  border-radius:30px;
+  border:2px solid var(--accent);
+  text-decoration:none;
+  color:var(--text);
+  transition:.3s;
+}
+
+.certificate-card a:hover{
+  background:linear-gradient(135deg,var(--accent),var(--accent3));
+  color:#000;
+}
+
+/* ================= CONTACT ================= */
+.contact{text-align:center}
+
+.contact a{
+  display:inline-block;
+  margin:1rem;
+  padding:1rem 2.6rem;
+  border-radius:40px;
+  border:2px solid var(--accent);
+  text-decoration:none;
+  color:var(--text);
+  transition:.3s;
+}
+
+.contact a:hover{
+  background:linear-gradient(135deg,var(--accent),var(--accent3));
+  color:#000;
+}
+
+/* ================= FOOTER ================= */
+footer{
+  text-align:center;
+  padding:2rem;
+  color:var(--muted);
+  font-family:'JetBrains Mono',monospace;
+}
+
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h3>ANOUFIYA FATHIMA</h3>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#work">Projects</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1 id="highlight">I'm Anoufiya Fathima</h1>
+    <br>
+    <h1>Future<br>Full Stack Developer</h1>
+    <p>I build clean, fast, and real-world software.<br>Simple UI. Strong logic.</p>
+    <div class="hero-buttons">
+      <a href="#work" class="btn btn-primary">View Work</a>
+      <a href="#contact" class="btn">Hire Me</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="assets/IMG-20251230-WA0001.jpg">
+  </div>
+</section>
+
+<section class="about" id="about">
+  <h2 class="section-title">About Me</h2>
+  <p>I am a Computer Science and Engineering student with a strong interest in development and problem-solving.</p>
+  <br>
+  <p>To obtain an internship or entry-level position where I can apply my skills and grow as a software professional.</p>
+</section>
+
+<section id="skills">
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-name">HTML / CSS</div><div class="progress"><span></span></div></div>
+    <div class="skill-card"><div class="skill-name">JavaScript</div><div class="progress"><span></span></div></div>
+    <div class="skill-card"><div class="skill-name">Python</div><div class="progress"><span></span></div></div>
+    <div class="skill-card"><div class="skill-name">C</div><div class="progress"><span></span></div></div>
+    <div class="skill-card"><div class="skill-name">Java</div><div class="progress"><span></span></div></div>
+  </div>
+</section>
+
+<section id="work">
+  <h2 class="section-title">Projects</h2>
+  <div class="work-grid">
+    <div class="work-item">
+      <h3>AI Powered Phishing Detection</h3>
+      <p>Detects malicious URLs using machine learning techniques.</p>
+      <div class="tags"><span>AI</span><span>Web</span></div>
+    </div>
+    <div class="work-item">
+      <h3>Image Caption Generator</h3>
+      <p>Generates human-like captions using deep learning.</p>
+      <div class="tags"><span>AI</span><span>Web</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="certificates">
+  <h2 class="section-title">Internship & Certificates</h2>
+  <div class="certificate-grid">
+    <div class="certificate-card">
+      <img src="assets/Screenshot_20251230-154017.Files by Google (1).png">
+      <h3>Web Development Internship</h3>
+      <p>Full Stack Development using HTML, CSS, JavaScript & Python.</p>
+      <a href="assets/Screenshot_20251230-154017.Files by Google (1).png" target="_blank">View Certificate</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="section-title">Let’s Talk</h2>
+  <a href="mailto:kathabumar89@gmail.com">Email</a>
+  <a href="tel:+919361807613">Phone</a>
+  <a href="https://www.linkedin.com/in/anoufiyafathima16">LinkedIn</a>
+</section>
+
+<footer>
+  © 2025 Anoufiya Fathima — Built with focus
+</footer>
+
+<script>
+const items=document.querySelectorAll('.work-item');
+const obs=new IntersectionObserver(e=>{
+  e.forEach(i=>{
+    if(i.isIntersecting) i.target.classList.add('show');
+  });
+},{threshold:.2});
+items.forEach(i=>obs.observe(i));
+</script>
+
+</body>
+</html>
